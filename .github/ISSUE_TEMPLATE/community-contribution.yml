@@ -1,0 +1,24 @@
+name: Community contribution
+description: Propose a lab variant, correction, format adapter, or tailor the module. Synthetic data only.
+title: "[Community] "
+labels: ["community"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Synthetic data only — never post real PHI, identifiers, or secret keys.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Contribution type
+      options: [Tailor module to my stack, Lab starter code, Assessment quiz questions, Format adapter (EDF+/BIDS/NWB/FHIR), Correction / docs, Other]
+    validations: { required: true }
+  - type: input
+    id: stack
+    attributes:
+      label: Tech stack / formats
+      description: "e.g. Python/pydicom, Java/dcm4che, Apache Kafka, AWS HealthLake; EDF+, BIDS, NWB, FHIR"
+  - type: textarea
+    id: proposal
+    attributes: { label: Proposal (synthetic examples only) }
+    validations: { required: true }

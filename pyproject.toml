@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dicom-ps315-broker"
+version = "0.1.0"
+description = "D3M13N CAPSULECRAFT DICOM PS3.15 Academy: privacy-preserving multi-modal synchronization lab broker (synthetic-data training)"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Erik Ivan Rivera, DBA D3M13N CAPSULECRAFT", email = "EIRivera@student.fullsail.edu" }]
+requires-python = ">=3.9"
+keywords = ["dicom", "ps3.15", "de-identification", "pseudonymization", "training", "capsulecraft"]
+
+[project.optional-dependencies]
+dicom = ["pydicom>=2.4"]
+
+[project.urls]
+Homepage = "https://supranode00.github.io/D3M13N-CAPSULECRAFT-DICOM-PS315-ACADEMY/"
+Repository = "https://github.com/SUPRANODE00/D3M13N-CAPSULECRAFT-DICOM-PS315-ACADEMY"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+packages = ["dicom_ps315_broker"]

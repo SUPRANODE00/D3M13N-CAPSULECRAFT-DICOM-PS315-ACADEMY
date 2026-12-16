@@ -1,0 +1,31 @@
+name: Sponsor / collaboration inquiry
+description: Sponsor or institutionally collaborate with the DICOM PS3.15 Academy. No PHI, no keys.
+title: "[Sponsor] "
+labels: ["sponsor"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for supporting open developer education. Do NOT include real PHI,
+        patient identifiers, or secret keys. See SPONSOR.md for tracks and boundaries.
+  - type: input
+    id: organization
+    attributes: { label: Organization / name }
+    validations: { required: true }
+  - type: dropdown
+    id: track
+    attributes:
+      label: Collaboration track
+      options: [Education sponsor, Institutional collaborator, Technical contributor, Recognition partner]
+    validations: { required: true }
+  - type: textarea
+    id: support
+    attributes: { label: Proposed support and recognition requested }
+    validations: { required: true }
+  - type: checkboxes
+    id: boundaries
+    attributes:
+      label: Boundaries
+      options:
+        - label: I understand this is educational/synthetic-data only, not medical advice or a HIPAA/GDPR certification, and recognition follows written confirmation.
+          required: true

@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this training module, please cite it as below."
+title: "D3M13N CAPSULECRAFT DICOM PS3.15 Academy — Privacy-Preserving Multi-Modal Data Synchronization"
+type: software
+authors:
+  - family-names: "Rivera"
+    given-names: "Erik Ivan"
+    affiliation: "DBA D3M13N CAPSULECRAFT; Full Sail University student"
+    email: "EIRivera@student.fullsail.edu"
+version: 0.1.0
+date-released: 2026-12-15
+license: MIT
+repository-code: "https://github.com/SUPRANODE00/D3M13N-CAPSULECRAFT-DICOM-PS315-ACADEMY"
+abstract: "Four-part developer training module on DICOM PS3.15 de-identification preserving multi-modal relational and temporal integrity: confidentiality profiles, deterministic HMAC pseudonymization, cryptographic date shifting, and validation gates. Educational, synthetic-data only."
+keywords: [dicom, ps3.15, de-identification, pseudonymization, developer-training, capsulecraft]

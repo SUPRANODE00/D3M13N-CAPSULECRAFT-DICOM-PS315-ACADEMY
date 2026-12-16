@@ -1,0 +1,1 @@
+{"_notice":"SYNTHETIC example data only. No real patient, device, or PHI.","records":[{"heart_rate_bpm":62,"source":"synthetic-smartwatch","subject_id":"SYNTHETIC-001","timestamp_utc":"2026-01-15T10:30:00.500+00:00"},{"heart_rate_bpm":64,"source":"synthetic-smartwatch","subject_id":"SYNTHETIC-001","timestamp_utc":"2026-01-15T10:31:00.500+00:00"}],"subject_id":"SYNTHETIC-001"}

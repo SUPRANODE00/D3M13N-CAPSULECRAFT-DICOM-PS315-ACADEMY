@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D3M13N 𖤐 CAPSULECRAFT — DICOM PS3.15 Academy</title>
+<meta name="description" content="Privacy-Preserving Multi-Modal Data Synchronization: four-part DICOM PS3.15 developer training by Erik Ivan Rivera, DBA D3M13N CAPSULECRAFT. Educational, synthetic-data only.">
+<style>
+:root{--bg:#071018;--panel:#0c1c26;--panel2:#10142b;--ink:#e8f6f3;--muted:#9fc4bd;--teal:#2dd4bf;--violet:#a78bfa;--line:#1e3a44;--warn:#fbbf24}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1000px 500px at 80% -10%,#2a1b4d,transparent),radial-gradient(900px 500px at 0 0,#06333a,transparent),var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--teal)}header,main,footer{max-width:1080px;margin:auto;padding:24px}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.15;margin:.2em 0}h2{color:var(--teal);margin-top:1.6em}h3{color:var(--violet)}
+.badge{display:inline-block;border:1px solid var(--teal);color:var(--teal);border-radius:999px;padding:2px 10px;font-size:13px;margin:2px}
+.badge.warn{border-color:var(--warn);color:var(--warn)}
+.card{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}th{background:#0a2a33;color:var(--teal)}
+code{background:#06121a;border:1px solid var(--line);border-radius:6px;padding:1px 6px;word-break:break-all}
+pre{background:#06121a;border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto}
+input,button{font:inherit;border-radius:8px;padding:9px 12px}input{background:#06121a;color:var(--ink);border:1px solid var(--line);width:100%;margin:4px 0 10px}
+button{background:var(--teal);color:#04211c;border:0;font-weight:700;cursor:pointer}button.secondary{background:transparent;color:var(--violet);border:1px solid var(--violet)}
+.out{font-family:ui-monospace,Menlo,monospace;background:#04100d;border:1px dashed var(--teal);border-radius:10px;padding:12px;white-space:pre-wrap;word-break:break-all;min-height:3em}
+label{font-size:14px;color:var(--muted)} .small{font-size:14px;color:var(--muted)}
+:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+  <span class="badge">D3M13N 𖤐 CAPSULECRAFT</span> <span class="badge warn">SYNTHETIC / SIMULATED DEMOS</span> <span class="badge">external_actions_enabled=false</span>
+  <h1>DICOM PS3.15 Academy<br>Privacy-Preserving Multi-Modal Data Synchronization</h1>
+  <p><strong>By Erik Ivan Rivera, DBA D3M13N 𖤐 CAPSULECRAFT.</strong> A comprehensive,
+  four-part developer training module on implementing DICOM PS3.15 de-identification while
+  preserving multi-modal relational and temporal integrity across distributed clinical and
+  research pipelines.</p>
+  <p><strong>Audience:</strong> Data Engineers, Medical Imaging Developers, Backend &amp; Pipeline Architects ·
+  <strong>Prerequisites:</strong> DICOM tag structures, REST/streaming APIs, basic cryptography (hashing/HMAC) ·
+  <strong>Duration:</strong> 4 hours (lecture + hands-on lab)</p>
+  <p><a href="https://github.com/SUPRANODE00/D3M13N-CAPSULECRAFT-DICOM-PS315-ACADEMY">Repository</a> ·
+  <a href="https://github.com/SUPRANODE00/D3M13N-CAPSULECRAFT-DICOM-PS315-ACADEMY/blob/main/docs/module.md">Full curriculum</a> ·
+  <a href="https://github.com/SUPRANODE00/D3M13N-CAPSULECRAFT-DICOM-PS315-ACADEMY/blob/main/SPONSOR.md">Sponsor prospectus</a></p>
+  <div class="card"><strong>Boundaries:</strong> Educational, synthetic-data only. Not medical advice.
+  Not a HIPAA/GDPR compliance certification. No real PHI ever — in this portal, the repo, or issues.
+  Human privacy review required before any real deployment. Secret keys belong only in an HSM/KMS;
+  demo keys here are generated in-tab only, never stored or sent.</div>
+</header>
+<main>
+<section><h2>Objectives</h2><ol>
+<li>Configure DICOM PS3.15 Basic Application Level Confidentiality Profiles and Options to strip PHI without destroying analytical utility.</li>
+<li>Architect a Deterministic Pseudonymization Engine maintaining relational integrity across isolated silos.</li>
+<li>Implement Cryptographic Date/Time Shifting synchronizing millisecond telemetry / evoked potentials with imaging acquisition.</li>
+<li>Build automated Validation &amp; Leakage Detection Gates before data leaves the secure perimeter.</li></ol></section>
+
+<section><h2>Unit 1 — Mastering DICOM PS3.15 Confidentiality Profiles</h2>
+<p>Naive tag removal breaks DICOM compliance; overly conservative scrubbing leaves PHI in private
+tags or burned-in pixel data. PS3.15 Annex E dictates tag actions:</p>
+<table><tr><th>Code</th><th>Action</th><th>Meaning</th></tr>
+<tr><td><code>X</code></td><td>Remove</td><td>Delete the attribute</td></tr>
+<tr><td><code>Z</code></td><td>Zero / Dummy</td><td>Replace with zero-length or dummy value</td></tr>
+<tr><td><code>D</code></td><td>Dummy (non-zero)</td><td>Replace with a non-zero dummy consistent with the VR</td></tr>
+<tr><td><code>K</code></td><td>Keep</td><td>Retain unchanged</td></tr>
+<tr><td><code>C</code></td><td>Clean</td><td>Replace with cleaned value of similar meaning, no identifying info</td></tr>
+<tr><td><code>U</code></td><td>Replace with UID</td><td>Replace with a new, internally consistent UID</td></tr></table>
+<p><strong>Baseline:</strong> always start with the Basic Application Level Confidentiality Profile,
+then selectively layer Options for multi-modal research:</p>
+<table><tr><th>PS3.15 Option</th><th>Why it matters here</th></tr>
+<tr><td>Retain Longitudinal Temporal Information — Modified Dates</td><td>Crucial for synchronizing imaging with external telemetry; shifts dates/times consistently rather than zeroing them.</td></tr>
+<tr><td>Retain UIDs (or Deterministic UID Mapping)</td><td>External nodes reconstruct study/series hierarchies and link external waveform files.</td></tr>
+<tr><td>Retain Device Identity</td><td>Wearable / evoked-potential calibration may depend on exact scanner/sensor model.</td></tr>
+<tr><td>Clean Descriptors &amp; Structured Content</td><td>Strips embedded names/IDs from free text (StudyDescription, SeriesDescription) while keeping protocol names.</td></tr></table>
+<p><strong>High-risk vectors:</strong> strip odd-group private tags unless allowlisted via a Private Tag
+Dictionary (Safe Private Attributes); check <code>(0028,0301)</code> Burned In Annotation — if YES or
+absent on secondary captures/ultrasounds, route through OCR/pixel-redaction before transmission.</p></section>
+
+<section><h2>Unit 2 — Preserving Relational Integrity Across Nodes</h2>
+<p>Never use simple salted hashes — <code>SHA256(MRN + static_salt)</code> is vulnerable if the salt
+leaks and breaks if an MRN changes. Use an air-gapped <strong>Master Subject Index</strong> mapping
+internal identifiers (MRN, Wearable_Device_UUID, EP_Session_ID) to one Internal_Canonical_ID, then:</p>
+<pre>Pseudo_Subject_ID = HMAC-SHA256(Secret_Key in HSM/KMS, Internal_Canonical_ID)</pre>
+<p>Apply the same HMAC (formatted as <code>2.25.&lt;integer&gt;</code>) to Study/Series/SOP Instance
+UIDs so relational trees stay intact across external nodes.</p>
+<table><tr><th>Modality</th><th>Format</th><th>Primary Join Key</th><th>Secondary Sync Key</th></tr>
+<tr><td>Imaging</td><td>DICOM</td><td>(0010,0020) PatientID → Pseudo_Subject_ID</td><td>(0008,0020) + (0008,0030) shifted Acquisition DateTime</td></tr>
+<tr><td>Wearable Telemetry</td><td>Parquet / Avro / FHIR</td><td>subject_id → Pseudo_Subject_ID</td><td>timestamp_utc shifted by identical subject offset</td></tr>
+<tr><td>Evoked Potentials</td><td>EDF+ / BIDS / NWB</td><td>patient_id → Pseudo_Subject_ID</td><td>recording_start_time + high-res sample offset (Δt)</td></tr></table></section>
+
+<section><h2>Unit 3 — Temporal Synchronization &amp; Clock Drift</h2>
+<ul>
+<li><strong>Per-subject offset ΔD<sub>i</sub>:</strong> derived deterministically from the canonical ID with the KMS secret (design envelope −365…−730 days).</li>
+<li><strong>Multiple of 7 days</strong> (ΔD<sub>i</sub> = 7×k) preserves time-of-day and day-of-week for circadian / weekday patterns.</li>
+<li><strong>Propagate identically</strong> to all DICOM date/time attributes, every wearable timestamp, and the EP header start.</li>
+<li><strong>Anchor gateways to NTP/PTP</strong> before de-identification; store triggered EP events as relative microsecond offsets (<code>t_offset_us</code>) from AcquisitionDateTime (e.g. simultaneous EEG-fMRI).</li>
+</ul></section>
+
+<section><h2>Unit 4 — Hands-On Lab &amp; Validation Gates</h2>
+<p>Scenario (synthetic): brain MRI (DICOM) + 24-hour smartwatch heart-rate stream (JSON) + visual
+evoked potential (EDF+) for <code>SYNTHETIC-001</code>. Implement the pseudonymizer, apply PS3.15
+Basic Profile + Modified Dates, align wearable/EP streams with the identical offset — then pass
+every egress gate. <strong>Pass: 90%+</strong> — three modalities join on Pseudo_Subject_ID + shifted
+timestamps only, zero PHI leakage, relative delta exact (±0 ms).</p>
+
+<div class="card"><h3>SYNTHETIC demo — pseudonym, UID &amp; date shift (WebCrypto)</h3>
+<p class="small">SYNTHETIC / SIMULATED. A demo key is generated in this tab only, never stored or sent.
+Use synthetic IDs only — never a real identifier or key.</p>
+<label>Synthetic canonical ID <input id="canon" value="SYNTHETIC-001"></label>
+<label>Synthetic original UID <input id="uid" value="1.2.840.99999.1.2.3"></label>
+<button id="run">Run synthetic demo</button>
+<button id="rekey" class="secondary">Generate new in-tab demo key</button>
+<div class="out" id="out" aria-live="polite">Press “Run synthetic demo”.</div></div>
+
+<div class="card"><h3>SYNTHETIC demo — temporal-parity checker</h3>
+<p class="small">Applies the same shift to both timestamps and verifies the delta is preserved to the millisecond.</p>
+<label>DICOM acquisition (ISO) <input id="ta" value="2026-01-15T10:30:00.500Z"></label>
+<label>EP start (ISO) <input id="tb" value="2026-01-15T10:29:59.250Z"></label>
+<label>Shift (days, multiple of 7) <input id="shift" type="number" step="7" value="-364"></label>
+<button id="parity">Check temporal parity</button>
+<div class="out" id="pout" aria-live="polite">—</div></div>
+
+<div class="card"><h3>Validation-gates checklist (interactive)</h3>
+<div id="gates">
+<label><input type="checkbox" style="width:auto"> UID entanglement: no original organizational OID roots remain; remapped UIDs ≤64 chars</label><br>
+<label><input type="checkbox" style="width:auto"> Temporal parity: shifted delta == original delta, exact to the millisecond</label><br>
+<label><input type="checkbox" style="width:auto"> Zero-PHI regex &amp; NER scan across DICOM string VRs, JSON keys, EDF+ annotations</label><br>
+<label><input type="checkbox" style="width:auto"> Private tags stripped (allowlist only); (0028,0301) burned-in annotation reviewed</label><br>
+<label><input type="checkbox" style="width:auto"> Audit log: transaction pseudonym (never raw MRN), (0012,0062)=YES, (0012,0063) method recorded</label><br>
+<label><input type="checkbox" style="width:auto"> Human privacy review signed off before any real deployment</label>
+</div><p class="out" id="gout" aria-live="polite">0 / 6 gates checked — no payload crosses until all pass.</p></div>
+</section>
+
+<section><h2>Community &amp; sponsors — publish, retain, advance</h2>
+<div class="grid">
+<div class="card"><h3>Community</h3><p>Tailor this module to your stack (Python/pydicom, Java/dcm4che,
+Kafka, AWS HealthLake), formats (EDF+, BIDS, NWB, FHIR), or request lab starter code / quiz questions
+via the <a href="https://github.com/SUPRANODE00/D3M13N-CAPSULECRAFT-DICOM-PS315-ACADEMY/issues/new?template=community-contribution.yml">community contribution template</a>.
+Synthetic data only.</p></div>
+<div class="card"><h3>Sponsors</h3><p>Recognition on this portal and in the repository, attribution on
+supported materials, and early module review — only with written confirmation. Read
+<a href="https://github.com/SUPRANODE00/D3M13N-CAPSULECRAFT-DICOM-PS315-ACADEMY/blob/main/SPONSOR.md">SPONSOR.md</a>
+and open a <a href="https://github.com/SUPRANODE00/D3M13N-CAPSULECRAFT-DICOM-PS315-ACADEMY/issues/new?template=sponsor-inquiry.yml">sponsor inquiry</a>.</p></div>
+<div class="card"><h3>Roadmap</h3><ul><li>pydicom lab hardening</li><li>Kafka / FHIR streaming variant</li>
+<li>BIDS / NWB variant</li><li>Assessment quiz bank (90%+ rubric)</li><li>Java/dcm4che &amp; HealthLake tracks</li></ul></div>
+</div></section>
+</main>
+<footer class="small">© 2026 Erik Ivan Rivera, DBA D3M13N 𖤐 CAPSULECRAFT · MIT License · Educational,
+synthetic-data only · Not medical advice · Not a HIPAA/GDPR compliance certification ·
+external_actions_enabled=false</footer>
+<script>
+"use strict";
+let demoKey = crypto.getRandomValues(new Uint8Array(32)); // in-tab only, never stored/sent
+const enc = new TextEncoder();
+async function hmac(msg){
+  const k = await crypto.subtle.importKey("raw", demoKey, {name:"HMAC", hash:"SHA-256"}, false, ["sign"]);
+  return new Uint8Array(await crypto.subtle.sign("HMAC", k, enc.encode(msg)));
+}
+const hex = b => [...b].map(x=>x.toString(16).padStart(2,"0")).join("");
+document.getElementById("rekey").onclick = () => {
+  demoKey = crypto.getRandomValues(new Uint8Array(32));
+  document.getElementById("out").textContent = "New SYNTHETIC demo key generated in-tab only. Re-run the demo.";
+};
+document.getElementById("run").onclick = async () => {
+  const canon = document.getElementById("canon").value.trim() || "SYNTHETIC-001";
+  const uidIn = document.getElementById("uid").value.trim();
+  const pseudo = hex(await hmac(canon)).slice(0,16);
+  const uidBytes = (await hmac(uidIn)).slice(0,16);
+  let n = 0n; for (const b of uidBytes) n = (n<<8n) + BigInt(b);
+  const uid = "2.25." + n.toString();
+  const d = await hmac("DATE_SHIFT_" + canon);
+  const v = ((d[0]<<24)>>>0) + (d[1]<<16) + (d[2]<<8) + d[3];
+  const weeks = (v % 52) + 52, shift = -(weeks*7);
+  document.getElementById("shift").value = shift;
+  document.getElementById("out").textContent =
+`SYNTHETIC / SIMULATED — demo key in-tab only
+Pseudo_Subject_ID : ${pseudo}
+Remapped UID      : ${uid} (${uid.length} chars, limit 64: ${uid.length<=64?"OK":"FAIL"})
+Date shift        : ${shift} days (${weeks} weeks; multiple of 7; design envelope -364..-728, formula range -364..-721)
+Join key          : use Pseudo_Subject_ID across DICOM + wearable + EP`;
+};
+document.getElementById("parity").onclick = () => {
+  const a = Date.parse(document.getElementById("ta").value);
+  const b = Date.parse(document.getElementById("tb").value);
+  const shiftMs = Number(document.getElementById("shift").value) * 86400000;
+  if ([a,b,shiftMs].some(Number.isNaN)) { document.getElementById("pout").textContent = "Enter valid ISO timestamps and a shift."; return; }
+  const orig = a-b, shifted = (a+shiftMs)-(b+shiftMs);
+  document.getElementById("pout").textContent =
+`SYNTHETIC temporal parity
+Original delta : ${orig} ms
+Shifted delta  : ${shifted} ms
+Difference     : ${shifted-orig} ms  ${shifted===orig ? "✓ EXACT (±0 ms)" : "✗ FAIL"}
+Shifted DICOM  : ${new Date(a+shiftMs).toISOString()}
+Shifted EP     : ${new Date(b+shiftMs).toISOString()}`;
+};
+const boxes = [...document.querySelectorAll("#gates input")];
+function gateUpdate(){
+  const n = boxes.filter(x=>x.checked).length;
+  document.getElementById("gout").textContent = n + " / " + boxes.length + " gates checked" +
+    (n===boxes.length ? " — all lab gates pass (human privacy review still required for real data)." : " — no payload crosses until all pass.");
+}
+boxes.forEach(x=>x.onchange=gateUpdate);
+</script>
+</body>
+</html>
